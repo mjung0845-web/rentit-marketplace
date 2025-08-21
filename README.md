@@ -1,6 +1,6 @@
 # RentIt - Marktplatz für Produktvermietung
 
-Eine einfache, moderne Web-App für die Vermietung von Produkten aller Art. Von Camping-Ausrüstung bis Werkzeug - alles was du brauchst!
+Eine moderne, responsive React-Web-App für die Vermietung von Produkten aller Art. Von Camping-Ausrüstung bis Werkzeug - alles was du brauchst!
 
 ## 🚀 Features
 
@@ -9,15 +9,19 @@ Eine einfache, moderne Web-App für die Vermietung von Produkten aller Art. Von 
 - **Detaillierte Produktansicht**: Vollständige Informationen zu jedem Produkt
 - **Erweiterte Suche**: Nach Kategorie, Preis, Qualität und Verfügbarkeit filtern
 - **Responsive Design**: Funktioniert perfekt auf Desktop und Mobile
-- **Keine Anmeldung erforderlich**: Einfach und schnell zu nutzen
+- **Benutzerauthentifizierung**: Anmeldung, Registrierung und Profilverwaltung
+- **Dashboard**: Übersicht über eigene Produkte und Aktivitäten
+- **Moderne UI**: Schönes Design mit Tailwind CSS
 
 ## 🛠️ Technologie-Stack
 
-- **Frontend**: Next.js 14 mit React 18
+- **Frontend**: React 18 mit TypeScript
+- **Build Tool**: Vite 4
 - **Styling**: Tailwind CSS
 - **Icons**: Lucide React
-- **Datenbank**: JSONbin.io (mit localStorage Fallback)
-- **Sprache**: TypeScript
+- **Routing**: React Router DOM
+- **State Management**: React Context API
+- **Datenbank**: localStorage (mit Supabase-Integration vorbereitet)
 - **Deployment**: Vercel-ready
 
 ## 📋 Voraussetzungen
@@ -46,47 +50,45 @@ npm run dev
 ### 4. Im Browser öffnen
 Öffne [http://localhost:3000](http://localhost:3000) in deinem Browser.
 
-## 🔧 Konfiguration
+## 🔧 Verfügbare Scripts
 
-### JSONbin.io Setup (Optional)
-
-Für die Online-Speicherung der Produkte:
-
-1. Gehe zu [jsonbin.io](https://jsonbin.io)
-2. Erstelle ein kostenloses Konto
-3. Erstelle einen neuen Bin
-4. Kopiere die Bin-ID und den Master-Key
-5. Aktualisiere die Datei `services/api.ts`:
-
-```typescript
-const BIN_ID = 'deine-bin-id-hier'
-const MASTER_KEY = 'dein-master-key-hier'
-```
-
-**Hinweis**: Ohne JSONbin.io wird localStorage als Fallback verwendet.
+- `npm run dev` - Startet den Entwicklungsserver
+- `npm run build` - Erstellt eine Produktions-Build
+- `npm run preview` - Zeigt die Produktions-Build lokal an
+- `npm run lint` - Führt ESLint aus
 
 ## 📁 Projektstruktur
 
 ```
 rentit-marketplace/
-├── app/                    # Next.js App Router
-│   ├── browse/            # Produktdurchsicht
-│   ├── create/            # Produkt erstellen
-│   ├── product/[id]/      # Produktdetails
-│   ├── globals.css        # Globale Styles
-│   ├── layout.tsx         # Hauptlayout
-│   └── page.tsx           # Startseite
-├── components/             # React-Komponenten
-│   ├── Header.tsx         # Navigation
-│   ├── Footer.tsx         # Footer
-│   └── ProductCard.tsx    # Produktkarte
-├── services/               # API-Services
-│   └── api.ts             # Produkt-API
-├── types/                  # TypeScript-Typen
-│   └── product.ts         # Produkt-Interfaces
-├── package.json            # Abhängigkeiten
-├── tailwind.config.js      # Tailwind-Konfiguration
-└── next.config.js          # Next.js-Konfiguration
+├── src/                     # Quellcode
+│   ├── components/          # React-Komponenten
+│   │   ├── AuthProvider.tsx # Authentifizierung
+│   │   ├── Header.tsx       # Navigation
+│   │   ├── Footer.tsx       # Footer
+│   │   ├── Navbar.tsx       # Mobile Navigation
+│   │   └── ui/              # UI-Komponenten
+│   ├── pages/               # Seiten-Komponenten
+│   │   ├── HomePage.tsx     # Startseite
+│   │   ├── BrowsePage.tsx   # Produktdurchsicht
+│   │   ├── CreatePage.tsx   # Produkt erstellen
+│   │   ├── ProductPage.tsx  # Produktdetails
+│   │   ├── DashboardPage.tsx # Dashboard
+│   │   ├── ProfilePage.tsx  # Profil
+│   │   └── auth/            # Authentifizierungsseiten
+│   ├── services/            # API-Services
+│   │   └── api.ts           # Produkt-API
+│   ├── types/               # TypeScript-Typen
+│   │   └── product.ts       # Produkt-Interfaces
+│   ├── App.tsx              # Haupt-App-Komponente
+│   ├── main.tsx             # App-Einstiegspunkt
+│   └── index.css            # Globale Styles
+├── public/                  # Statische Dateien
+├── index.html               # HTML-Einstiegspunkt
+├── vite.config.ts           # Vite-Konfiguration
+├── tailwind.config.js       # Tailwind-Konfiguration
+├── tsconfig.json            # TypeScript-Konfiguration
+└── package.json             # Abhängigkeiten
 ```
 
 ## 🎨 Design-System
@@ -98,117 +100,58 @@ rentit-marketplace/
 - **Error**: Rot (#ef4444)
 
 ### Komponenten
-- **Buttons**: `btn-primary`, `btn-secondary`
-- **Cards**: `card` mit Hover-Effekten
-- **Inputs**: `input-field`, `select-field`
-- **Shadows**: `shadow-soft`, `shadow-soft-lg`
+- **Buttons**: Verschiedene Varianten (primary, secondary, outline)
+- **Cards**: Schatten und Hover-Effekte
+- **Inputs**: Fokus-Ringe und Übergänge
+- **Shadows**: Weiche Schatten für moderne Optik
 
-### Animationen
-- **Fade In**: `animate-fade-in`
-- **Slide Up**: `animate-slide-up`
-- **Hover Effects**: Sanfte Übergänge und Transformationen
+## 🔐 Authentifizierung
 
-## 📱 Seiten und Routen
+Die App verwendet einen Mock-Authentifizierungsdienst für Demo-Zwecke. Für die Produktion kann einfach Supabase oder ein anderer Auth-Provider integriert werden.
 
-### `/` - Startseite
-- Hero-Sektion mit CTA-Buttons
-- Features-Übersicht
-- Neueste Produkte
-- Call-to-Action
+## 📱 Responsive Design
 
-### `/browse` - Produktdurchsicht
-- Suchfunktion
-- Erweiterte Filter (Kategorie, Preis, Qualität)
-- Sortierung (Preis, Datum, Name)
-- Responsive Grid-Ansicht
-
-### `/create` - Produkt erstellen
-- Formular für neue Produkte
-- Validierung aller Pflichtfelder
-- Erfolgsmeldung und Weiterleitung
-
-### `/product/[id]` - Produktdetails
-- Vollständige Produktinformationen
-- Großes Produktbild
-- Preis und Kaution
-- Verfügbarkeitsstatus
-
-## 🔒 Sicherheit
-
-- **Client-seitige Validierung**: Alle Eingaben werden validiert
-- **XSS-Schutz**: Sichere HTML-Ausgabe
-- **Keine sensiblen Daten**: Keine Benutzerdaten oder Passwörter
+- **Mobile First**: Optimiert für mobile Geräte
+- **Breakpoints**: sm (640px), md (768px), lg (1024px), xl (1280px)
+- **Touch-friendly**: Große Touch-Targets für mobile Nutzung
 
 ## 🚀 Deployment
 
 ### Vercel (Empfohlen)
-
 1. Verbinde dein GitHub-Repository mit Vercel
-2. Wähle das Repository aus
-3. Vercel erkennt automatisch Next.js
-4. Deploy!
+2. Vercel erkennt automatisch das Vite-Projekt
+3. Deploy wird automatisch bei jedem Push ausgelöst
 
-### Manuelles Deployment
-
+### Andere Plattformen
 ```bash
 npm run build
-npm run start
 ```
+Der Build-Ordner kann auf jede statische Hosting-Plattform hochgeladen werden.
 
-## 🧪 Entwicklung
+## 🔮 Zukünftige Features
 
-### Verfügbare Scripts
-
-```bash
-npm run dev          # Entwicklungsserver
-npm run build        # Produktions-Build
-npm run start        # Produktions-Server
-npm run lint         # Code-Linting
-```
-
-### Code-Struktur
-
-- **Komponenten**: Wiederverwendbare UI-Komponenten
-- **Services**: API-Logik und Datenverwaltung
-- **Types**: TypeScript-Interfaces und Typen
-- **Styles**: Tailwind CSS-Klassen und Custom CSS
+- **Supabase-Integration**: Echte Datenbank und Authentifizierung
+- **Chat-System**: Kommunikation zwischen Mietern und Vermietern
+- **Bewertungssystem**: Bewertungen und Reviews
+- **Zahlungsabwicklung**: Sichere Online-Zahlungen
+- **Push-Benachrichtigungen**: Echtzeit-Updates
 
 ## 🤝 Beitragen
 
 1. Fork das Repository
-2. Erstelle einen Feature-Branch
-3. Committe deine Änderungen
-4. Push zum Branch
-5. Erstelle einen Pull Request
+2. Erstelle einen Feature-Branch (`git checkout -b feature/AmazingFeature`)
+3. Committe deine Änderungen (`git commit -m 'Add some AmazingFeature'`)
+4. Push zum Branch (`git push origin feature/AmazingFeature`)
+5. Öffne einen Pull Request
 
 ## 📄 Lizenz
 
-MIT License - siehe [LICENSE](LICENSE) Datei für Details.
+Dieses Projekt ist unter der MIT-Lizenz lizenziert.
 
-## 🆘 Support
+## 📞 Support
 
-Bei Fragen oder Problemen:
-
-1. Überprüfe die [Issues](https://github.com/username/rentit-marketplace/issues)
-2. Erstelle ein neues Issue mit detaillierter Beschreibung
-3. Kontaktiere das Entwicklungsteam
-
-## 🔄 Updates
-
-### Version 1.0.0
-- ✅ Grundlegende Produktverwaltung
-- ✅ Such- und Filterfunktionen
-- ✅ Responsive Design
-- ✅ JSONbin.io Integration
-- ✅ TypeScript-Unterstützung
-
-### Geplante Features
-- [ ] Benutzerkonten und Authentifizierung
-- [ ] Bewertungssystem
-- [ ] Chat-Funktionalität
-- [ ] Zahlungsabwicklung
-- [ ] Push-Benachrichtigungen
+Bei Fragen oder Problemen erstelle bitte ein Issue im GitHub-Repository.
 
 ---
 
-**Entwickelt mit ❤️ für die Sharing Economy**
+**Entwickelt mit ❤️ für die Sharing-Community**
